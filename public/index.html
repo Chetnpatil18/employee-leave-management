@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Employee Leave Management</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <h1>Employee Leave Management</h1>
+        <p>Track leave balances, submit requests, and manage approvals in one place.</p>
+      </div>
+      <div class="role-panel panel">
+        <label for="user-role">View as</label>
+        <select id="user-role">
+          <option value="employee">Employee</option>
+          <option value="admin">Admin</option>
+        </select>
+        <div id="employee-login" class="login-row">
+          <label for="employee-select">Employee</label>
+          <select id="employee-select"></select>
+        </div>
+      </div>
+    </header>
+
+    <section id="employee-section" class="panel hidden">
+      <h2>Employee Dashboard</h2>
+      <div class="status-cards">
+        <div class="card">
+          <span class="label">Name</span>
+          <strong id="emp-name-display">-</strong>
+        </div>
+        <div class="card">
+          <span class="label">Leave Entitlement</span>
+          <strong id="emp-entitlement">0</strong>
+        </div>
+        <div class="card">
+          <span class="label">Leave Used</span>
+          <strong id="emp-used">0</strong>
+        </div>
+        <div class="card">
+          <span class="label">Leave Remaining</span>
+          <strong id="emp-remaining">0</strong>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Request Leave</h3>
+        <form id="leave-request-form" class="grid-form">
+          <div class="form-group">
+            <label for="leave-from">From</label>
+            <input id="leave-from" type="date" required />
+          </div>
+          <div class="form-group">
+            <label for="leave-to">To</label>
+            <input id="leave-to" type="date" required />
+          </div>
+          <div class="form-group">
+            <label for="leave-type">Leave Type</label>
+            <select id="leave-type">
+              <option>Vacation</option>
+              <option>Sick</option>
+              <option>Personal</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group full-width">
+            <label for="leave-note">Notes</label>
+            <textarea id="leave-note" rows="3" placeholder="Optional note"></textarea>
+          </div>
+          <button type="submit" class="wide">Submit Request</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3>Leave History</h3>
+        <div id="employee-history" class="history-list"></div>
+      </div>
+    </section>
+
+    <section id="admin-section" class="panel hidden">
+      <h2>Admin Dashboard</h2>
+
+      <div class="panel admin-grid">
+        <div>
+          <h3>Add Employee</h3>
+          <form id="employee-form" class="grid-form">
+            <div class="form-group">
+              <label for="emp-name">Name</label>
+              <input id="emp-name" placeholder="Employee name" required />
+            </div>
+            <div class="form-group">
+              <label for="emp-email">Email</label>
+              <input id="emp-email" type="email" placeholder="Employee email" required />
+            </div>
+            <div class="form-group">
+              <label for="emp-entitlement">Annual Entitlement</label>
+              <input id="emp-entitlement" type="number" min="0" value="24" required />
+            </div>
+            <button type="submit">Create Employee</button>
+          </form>
+        </div>
+
+        <div>
+          <h3>Leave Balances</h3>
+          <div id="balance-table" class="table-scroll"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Pending Leave Requests</h3>
+        <div id="pending-requests" class="history-list"></div>
+      </div>
+
+      <div class="panel">
+        <h3>All Leave History</h3>
+        <div id="admin-history" class="history-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
